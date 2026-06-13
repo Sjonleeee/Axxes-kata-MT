@@ -57,4 +57,21 @@ describe("GildedTrosTest", () => {
     expect(item.sellIn).toEqual(4);
     expect(item.quality).toEqual(50);
   });
+  it("Duplicate Code degrades twice as fast", () => {
+    const item = new Item("Duplicate Code", 5, 10);
+    updateItem(item);
+    expect(item.quality).toEqual(8);
+  });
+  
+  it("Smelly item degrades 4x after sell date", () => {
+    const item = new Item("Long Methods", 0, 10);
+    updateItem(item);
+    expect(item.quality).toEqual(6);
+  });
+  
+  it("Smelly item quality never goes below 0", () => {
+    const item = new Item("Ugly Variable Names", 0, 1);
+    updateItem(item);
+    expect(item.quality).toEqual(0);
+  });
 });
