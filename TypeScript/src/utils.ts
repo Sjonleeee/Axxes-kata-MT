@@ -1,6 +1,5 @@
 import { Item } from './item';
-
-const MAX_QUALITY = 50;
+import { MAX_QUALITY } from './const';
 
 export const updateGoodWine = (item: Item): void => {
     if (item.quality < MAX_QUALITY) item.quality += 1;
