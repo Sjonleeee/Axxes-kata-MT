@@ -37,9 +37,3 @@ export const updateItem = (item: Item): void => {
   // Default behavior: decrease quality
   updateDefaultItem(item);
 };
-
-export class GildedTros {
-    items: Array<Item>;
-    constructor(items: Array<Item>) { this.items = items; }
-    updateQuality() { this.items.forEach(updateItem); }
-  }
