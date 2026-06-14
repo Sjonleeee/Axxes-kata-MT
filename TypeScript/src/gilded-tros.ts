@@ -1,63 +1,39 @@
-import {Item} from './item';
+import { Item } from "./item";
+import {
+  updateBackstagePasses,
+  updateDefaultItem,
+  updateGoodWine,
+  updateSmellyItem,
+} from "./utils";
 
-export class GildedTros {
+export const updateItem = (item: Item): void => {
+  const isBdawg = item.name === "B-DAWG Keychain";
+  const isGoodWine = item.name === "Good Wine";
+  const isBackStage =
+    item.name === "Backstage passes for Re:Factor" ||
+    item.name === "Backstage passes for HAXX";
+  const isSmelly =
+    item.name === "Duplicate Code" ||
+    item.name === "Long Methods" ||
+    item.name === "Ugly Variable Names";
 
-    constructor(public items: Array<Item>) {
+  if (isBdawg) return;
 
-    }
+  if (isGoodWine) {
+    updateGoodWine(item);
+    return;
+  }
 
-    public updateQuality(): void {
-        for (let i = 0; i < this.items.length; i++) {
-            if (this.items[i].name != 'Good Wine' && this.items[i].name != 'Backstage passes for Re:Factor'
-                && this.items[i].name != 'Backstage passes for HAXX') {
-                if (this.items[i].quality > 0) {
-                    if (this.items[i].name != 'B-DAWG Keychain') {
-                        this.items[i].quality = this.items[i].quality - 1;
-                    }
-                }
-            } else {
-                if (this.items[i].quality < 50) {
-                    this.items[i].quality = this.items[i].quality + 1;
+  if (isBackStage) {
+    updateBackstagePasses(item);
+    return;
+  }
 
-                    if (this.items[i].name == 'Backstage passes for Re:Factor' || this.items[i].name == 'Backstage passes for HAXX') {
-                        if (this.items[i].sellIn < 11) {
-                            if (this.items[i].quality < 50) {
-                                this.items[i].quality = this.items[i].quality + 1;
-                            }
-                        }
+  if (isSmelly) {
+    updateSmellyItem(item);
+    return;
+  }
 
-                        if (this.items[i].sellIn < 6) {
-                            if (this.items[i].quality < 50) {
-                                this.items[i].quality = this.items[i].quality + 1;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (this.items[i].name != 'B-DAWG Keychain') {
-                this.items[i].sellIn = this.items[i].sellIn - 1;
-            }
-
-            if (this.items[i].sellIn < 0) {
-                if (this.items[i].name != 'Good Wine') {
-                    if (this.items[i].name != 'Backstage passes for Re:Factor' && this.items[i].name != 'Backstage passes for HAXX') {
-                        if (this.items[i].quality > 0) {
-                            if (this.items[i].name != 'B-DAWG Keychain') {
-                                this.items[i].quality = this.items[i].quality - 1;
-                            }
-                        }
-                    } else {
-                        this.items[i].quality = this.items[i].quality - this.items[i].quality;
-                    }
-                } else {
-                    if (this.items[i].quality < 50) {
-                        this.items[i].quality = this.items[i].quality + 1;
-                    }
-                }
-            }
-        }
-    }
-
-}
-
+  // Default behavior: decrease quality
+  updateDefaultItem(item);
+};
